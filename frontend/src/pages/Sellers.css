@@ -1,0 +1,203 @@
+
+.sellers-page {
+    padding: 40px 28px 28px;
+    color: #1e293b;
+}
+
+.sellers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.sellers-header h1 {
+    font-size: 36px;
+    margin: 0 0 8px;
+}
+
+.sellers-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.sellers-primary-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sellers-primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.sellers-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.sellers-card h2 {
+    font-size: 20px;
+    margin: 0 0 18px;
+}
+
+.sellers-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.sellers-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sellers-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.sellers-form-group input,
+.sellers-form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.sellers-form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.sellers-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+}
+
+.sellers-form-actions button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sellers-secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.sellers-count {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.sellers-table-wrapper {
+    overflow-x: auto;
+}
+
+.sellers-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.sellers-table th,
+.sellers-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.sellers-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.sellers-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.seller-action-btn {
+    margin-right: 7px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.seller-edit-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.seller-delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.sellers-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.sellers-pagination button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.sellers-pagination button:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.sellers-success {
+    color: #15803d;
+    margin-bottom: 15px;
+}
+
+.sellers-error {
+    color: #dc2626;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 650px) {
+    .sellers-page {
+        padding: 24px 15px;
+    }
+
+    .sellers-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .sellers-form {
+        grid-template-columns: 1fr;
+    }
+}

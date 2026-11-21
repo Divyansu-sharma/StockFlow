@@ -1,0 +1,245 @@
+
+.transactions-page {
+    padding: 40px 28px 28px;
+    color: #1e293b;
+}
+
+.transactions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.transactions-header h1 {
+    font-size: 36px;
+    margin: 0 0 8px;
+    color: #1e293b !important;
+}
+
+.transactions-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.transactions-primary-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.transactions-primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.transactions-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.transactions-card h2 {
+    font-size: 20px;
+    margin: 0 0 18px;
+    color: #1e293b !important;
+    font-weight: 700;
+}
+
+.transactions-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.transactions-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.transactions-form-group label,
+.transactions-filters label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.transactions-form-group input,
+.transactions-form-group select,
+.transactions-form-group textarea,
+.transactions-filters input,
+.transactions-filters select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    -webkit-text-fill-color: #1e293b;
+    opacity: 1;
+    color-scheme: light;
+}
+
+.transactions-form-group select option,
+.transactions-filters select option {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+}
+
+.transactions-form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.transactions-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+}
+
+.transactions-form-actions button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.transactions-secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.transactions-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 22px;
+}
+
+.transactions-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.transactions-count {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.transactions-table-wrapper {
+    overflow-x: auto;
+}
+
+.transactions-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.transactions-table th,
+.transactions-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.transactions-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.transactions-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.transaction-type {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.transaction-in {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.transaction-out {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.transactions-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.transactions-pagination button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.transactions-pagination button:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.transactions-success {
+    color: #15803d;
+    margin-bottom: 15px;
+}
+
+.transactions-error {
+    color: #dc2626;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 900px) {
+    .transactions-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .transactions-page {
+        padding: 24px 15px;
+    }
+
+    .transactions-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .transactions-form {
+        grid-template-columns: 1fr;
+    }
+
+    .transactions-filters {
+        grid-template-columns: 1fr;
+    }
+
+}

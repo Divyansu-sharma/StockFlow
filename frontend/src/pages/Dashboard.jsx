@@ -7,6 +7,19 @@ import {
     getProductMovementReport
 } from "../api/dashboardApi";
 
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    Legend,
+    ResponsiveContainer
+} from "recharts";
+
+import "./Dashboard.css";
+
 const Dashboard = () => {
     const [dashboard, setDashboard] = useState(null);
     const [recentTransactions, setRecentTransactions] = useState([]);
@@ -19,40 +32,25 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchDashboard = async () => {
             try {
-                // Fetch dashboard statistics
-                const response = await getDashboardStatistics();
-
-                console.log("Dashboard API response:", response);
-                setDashboard(response.data);
-
-                // Fetch recent transactions
-                const transactionsResponse = await getRecentTransactions(5);
-
-                console.log(
-                    "Recent transactions response:",
-                    transactionsResponse
-                );
-
-                setRecentTransactions(transactionsResponse.data);
-
-                const movementResponse = await getInventoryMovementReport();
-
-                console.log("Inventory movement response:", movementResponse);
-
-                setInventoryMovement(movementResponse.data);
-
-                const productMovementResponse = await getProductMovementReport(0, 10);
-
-                console.log(
-                    "Product movement response:",
+                const [
+                    statsResponse,
+                    transactionsResponse,
+                    movementResponse,
                     productMovementResponse
-                );
+                ] = await Promise.all([
+                    getDashboardStatistics(),
+                    getRecentTransactions(5),
+                    getInventoryMovementReport(),
+                    getProductMovementReport(0, 10)
+                ]);
 
+                setDashboard(statsResponse.data);
+                setRecentTransactions(transactionsResponse.data || []);
+                setInventoryMovement(movementResponse.data);
                 setProductMovement(productMovementResponse.data);
 
             } catch (err) {
                 console.error("Dashboard API error:", err);
-
                 setError(
                     err.response?.data?.message ||
                     "Failed to load dashboard data"
@@ -65,35 +63,168 @@ const Dashboard = () => {
         fetchDashboard();
     }, []);
 
-    if (loading) {
-        return <p>Loading dashboard...</p>;
-    }
+    const formatCurrency = (value) =>
+        new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 2
+        }).format(value || 0);
 
-    if (error) {
-        return <p>{error}</p>;
-    }
+    if (loading) return <p>Loading dashboard...</p>;
+    if (error) return <p>{error}</p>;
+
+    const statistics = [
+        { title: "Total Products", value: dashboard?.totalProducts ?? 0 },
+        { title: "Categories", value: dashboard?.totalCategories ?? 0 },
+        { title: "Sellers", value: dashboard?.totalSellers ?? 0 },
+        { title: "Total Stock", value: dashboard?.totalStock ?? 0 },
+        {
+            title: "Inventory Value",
+            value: formatCurrency(dashboard?.totalInventoryValue)
+        },
+        { title: "Low Stock Items", value: dashboard?.lowStockCount ?? 0 }
+    ];
+
+    const inventoryChartData = inventoryMovement
+        ? [
+            {
+                name: "Stock Movement",
+                "Stock IN": inventoryMovement.totalStockIn,
+                "Stock OUT": inventoryMovement.totalStockOut
+            }
+        ]
+        : [];
+
+    const productChartData =
+        productMovement?.content?.map((product) => ({
+            name: product.productName,
+            "Stock IN": product.totalStockIn,
+            "Stock OUT": product.totalStockOut
+        })) || [];
 
     return (
-        <div>
-            <h1>StockFlow Dashboard</h1>
+        <div className="dashboard">
 
-            <h2>Dashboard Statistics</h2>
-            <pre>
-                {JSON.stringify(dashboard, null, 2)}
-            </pre>
+            <div className="dashboard-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Overview of your inventory and business activity</p>
+                </div>
+            </div>
 
-            <h2>Recent Transactions</h2>
-            <pre>
-                {JSON.stringify(recentTransactions, null, 2)}
-            </pre>
-            <h2>Inventory Movement Report</h2>
-            <pre>
-                {JSON.stringify(inventoryMovement, null, 2)}
-            </pre>
-            <h2>Product Movement Report</h2>
-            <pre>
-                {JSON.stringify(productMovement, null, 2)}
-            </pre>
+            <section className="stats-grid">
+                {statistics.map((stat) => (
+                    <div className="stat-card" key={stat.title}>
+                        <p>{stat.title}</p>
+                        <h2>{stat.value}</h2>
+                    </div>
+                ))}
+            </section>
+
+            <section className="dashboard-section">
+                <h2>Inventory Movement</h2>
+
+                <div className="movement-summary">
+                    <div>
+                        <p>Stock IN</p>
+                        <h3>{inventoryMovement?.totalStockIn ?? 0}</h3>
+                    </div>
+                    <div>
+                        <p>Stock OUT</p>
+                        <h3>{inventoryMovement?.totalStockOut ?? 0}</h3>
+                    </div>
+                    <div>
+                        <p>Net Movement</p>
+                        <h3>{inventoryMovement?.netStockMovement ?? 0}</h3>
+                    </div>
+                </div>
+
+                <div className="chart-container">
+                    <ResponsiveContainer width="100%" height={300}>
+                        <BarChart data={inventoryChartData}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis />
+                            <Tooltip />
+                            <Legend />
+                            <Bar dataKey="Stock IN" fill="#16a34a" />
+                            <Bar dataKey="Stock OUT" fill="#dc2626" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                </div>
+            </section>
+
+            <section className="dashboard-section">
+                <h2>Product Movement</h2>
+
+                {productChartData.length === 0 ? (
+                    <p>No product movement data available.</p>
+                ) : (
+                    <div className="chart-container">
+                        <ResponsiveContainer width="100%" height={350}>
+                            <BarChart data={productChartData}>
+                                <CartesianGrid strokeDasharray="3 3" />
+                                <XAxis
+                                    dataKey="name"
+                                    interval={0}
+                                    angle={-15}
+                                    textAnchor="end"
+                                    height={70}
+                                />
+                                <YAxis />
+                                <Tooltip />
+                                <Legend />
+                                <Bar dataKey="Stock IN" fill="#16a34a" />
+                                <Bar dataKey="Stock OUT" fill="#dc2626" />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
+                )}
+            </section>
+
+            <section className="dashboard-section">
+                <h2>Recent Transactions</h2>
+
+                {recentTransactions.length === 0 ? (
+                    <p>No recent transactions found.</p>
+                ) : (
+                    <div className="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Type</th>
+                                    <th>Quantity</th>
+                                    <th>Seller</th>
+                                    <th>Performed By</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {recentTransactions.map((transaction) => (
+                                    <tr key={transaction.id}>
+                                        <td>{transaction.productName}</td>
+                                        <td>
+                                            <span className={`transaction-type ${transaction.type?.toLowerCase()}`}>
+                                                {transaction.type}
+                                            </span>
+                                        </td>
+                                        <td>{transaction.quantity}</td>
+                                        <td>{transaction.sellerName || "-"}</td>
+                                        <td>{transaction.performedByEmail || "-"}</td>
+                                        <td>
+                                            {transaction.createdAt
+                                                ? new Date(transaction.createdAt).toLocaleString()
+                                                : "-"}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+            </section>
+
         </div>
     );
 };

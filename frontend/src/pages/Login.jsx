@@ -2,9 +2,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import "./Login.css";
 
 const Login = () => {
-
     const { login } = useAuth();
     const navigate = useNavigate();
 
@@ -34,42 +34,59 @@ const Login = () => {
     };
 
     return (
-        <div>
-            <h1>StockFlow Login</h1>
+        <div className="login-page">
+            <div className="login-card">
 
-            <form onSubmit={handleSubmit}>
-
-                <div>
-                    <label>Email</label>
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
+                <div className="login-brand">
+                    <h1>StockFlow</h1>
+                    <p>Inventory Management System</p>
                 </div>
 
-                <div>
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-                </div>
+                <h2>Welcome Back</h2>
 
-                {error && <p style={{ color: "red" }}>{error}</p>}
+                <form className="login-form" onSubmit={handleSubmit}>
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Logging in..." : "Login"}
-                </button>
+                    <div className="login-form-group">
+                        <label>Email Address</label>
+                        <input
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
 
-            </form>
+                    <div className="login-form-group">
+                        <label>Password</label>
+                        <input
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
 
-            <p>
-                Don't have an account? <Link to="/register">Register</Link>
-            </p>
+                    {error && (
+                        <p className="login-error">{error}</p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="login-submit-btn"
+                        disabled={loading}
+                    >
+                        {loading ? "Logging in..." : "Login"}
+                    </button>
+
+                </form>
+
+                <p className="login-footer">
+                    Don't have an account? <Link to="/register">Register</Link>
+                </p>
+
+            </div>
         </div>
     );
 };
