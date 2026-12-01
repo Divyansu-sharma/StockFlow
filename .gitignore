@@ -17,3 +17,18 @@
 # IDE files
 .vscode/
 .idea/
+
+# Spring Boot configuration alternatives
+**/application.yml
+**/application.yaml
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local IDE settings
+*.iml
