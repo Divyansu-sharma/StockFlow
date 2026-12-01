@@ -1,4 +1,5 @@
 import "./Transactions.css";
+import { useAuth } from "../context/useAuth";
 import { useEffect, useState } from "react";
 import {
     getAllTransactions,
@@ -17,6 +18,11 @@ const initialForm = {
 };
 
 const Transactions = () => {
+    const { user } = useAuth();
+
+    const canCreateTransaction = ["ADMIN", "MANAGER", "STAFF"].includes(
+        user?.role
+    );
     const [transactions, setTransactions] = useState([]);
     const [products, setProducts] = useState([]);
     const [sellers, setSellers] = useState([]);
@@ -214,7 +220,8 @@ return (
                     <p>Track stock movements and manage inventory activity</p>
                 </div>
 
-                <button
+                {canCreateTransaction && (
+                    <button
                     className="transactions-primary-btn"
                     onClick={() => {
                         setShowForm(!showForm);
@@ -225,6 +232,7 @@ return (
                 >
                     {showForm ? "Cancel" : "New Transaction"}
                 </button>
+                )}
             </div>
 
             {success && (
@@ -235,7 +243,7 @@ return (
                 <p className="transactions-error">{error}</p>
             )}
 
-            {showForm && (
+            {showForm && canCreateTransaction && (
                 <div className="transactions-card">
                     <h2>Create Transaction</h2>
 

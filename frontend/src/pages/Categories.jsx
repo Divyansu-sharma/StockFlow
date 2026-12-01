@@ -1,9 +1,14 @@
 import "./Categories.css";
+import { useAuth } from "../context/useAuth";
 import { useEffect, useState } from "react";
 import { getAllCategories, createCategory, updateCategory, deleteCategory } from "../api/categoryApi";
 
 
 const Categories = () => {
+    const { user } = useAuth();
+
+    const isAdmin = user?.role === "ADMIN";
+    const canManage = isAdmin || user?.role === "MANAGER";
     const [categories, setCategories] = useState([]);
     const [page, setPage] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
@@ -17,6 +22,8 @@ const Categories = () => {
     const [submitting, setSubmitting] = useState(false);
     const [refresh, setRefresh] = useState(0);
     const [editingCategoryId, setEditingCategoryId] = useState(null);
+    const [categoryToDelete, setCategoryToDelete] = useState(null);
+    const [deleting, setDeleting] = useState(false);    
 
     useEffect(() => {
         const fetchCategories = async () => {
@@ -53,17 +60,16 @@ const Categories = () => {
         setSuccess("");
     };
 
-    const handleDeleteCategory = async (categoryId) => {
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this category?"
-        );
+    const handleDeleteCategory = async () => {
+        if (!categoryToDelete) return;
 
-        if (!confirmed) return;
+        setDeleting(true);
 
         try {
-            await deleteCategory(categoryId);
+            await deleteCategory(categoryToDelete.id);
 
             setSuccess("Category deleted successfully!");
+            setCategoryToDelete(null);
             setRefresh((previous) => previous + 1);
 
         } catch (err) {
@@ -73,6 +79,8 @@ const Categories = () => {
                 err.response?.data?.message ||
                 "Failed to delete category"
             );
+        } finally {
+            setDeleting(false);
         }
     };
     
@@ -128,6 +136,7 @@ return (
                     <p>Organize and manage your product categories</p>
                 </div>
 
+                {canManage && (
                 <button
                     className="categories-primary-btn"
                     onClick={() => {
@@ -149,13 +158,14 @@ return (
                 >
                     {showForm ? "Cancel" : "Add Category"}
                 </button>
+                )}
             </div>
 
             {success && (
                 <p className="categories-success">{success}</p>
             )}
 
-            {showForm && (
+            {showForm && canManage &&(
                 <div className="categories-card">
                     <h2>
                         {editingCategoryId ? "Edit Category" : "Create Category"}
@@ -250,19 +260,27 @@ return (
                                             : "-"}
                                     </td>
                                     <td>
-                                        <button
-                                            className="category-action-btn category-edit-btn"
-                                            onClick={() => handleEditCategory(category)}
-                                        >
-                                            Edit
-                                        </button>
+                                        {canManage && (
+                                            <button
+                                                className="category-action-btn category-edit-btn"
+                                                onClick={() => handleEditCategory(category)}
+                                            >
+                                                Edit
+                                            </button>
+                                        )}
 
-                                        <button
-                                            className="category-action-btn category-delete-btn"
-                                            onClick={() => handleDeleteCategory(category.id)}
-                                        >
-                                            Delete
-                                        </button>
+                                        {isAdmin && (
+                                            <button
+                                                className="category-action-btn category-delete-btn"
+                                                onClick={() => setCategoryToDelete(category)}
+                                            >
+                                                Delete
+                                            </button>
+                                        )}
+
+                                        {!canManage && !isAdmin && (
+                                            <span>-</span>
+                                        )}
                                     </td>
                                 </tr>
                             ))}
@@ -294,7 +312,41 @@ return (
                     </button>
                 </div>
             </div>
+            {categoryToDelete && (
+                <div className="delete-modal-overlay">
+                    <div className="delete-modal">
+                        <div className="delete-modal-icon">!</div>
+
+                        <h2>Delete Category?</h2>
+
+                        <p>
+                            Are you sure you want to delete
+                            <strong> {categoryToDelete.name}</strong>?
+                            This action cannot be undone.
+                        </p>
+
+                        <div className="delete-modal-actions">
+                            <button
+                                className="delete-cancel-btn"
+                                onClick={() => setCategoryToDelete(null)}
+                                disabled={deleting}
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                className="delete-confirm-btn"
+                                onClick={handleDeleteCategory}
+                                disabled={deleting}
+                            >
+                                {deleting ? "Deleting..." : "Delete"}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
+        
     );
 
 };

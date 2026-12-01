@@ -36,6 +36,8 @@ const Sellers = () => {
     const [formError, setFormError] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const [refresh, setRefresh] = useState(0);
+    const [sellerToDelete, setSellerToDelete] = useState(null);
+    const [deleting, setDeleting] = useState(false);
 
     // Fetch sellers
     useEffect(() => {
@@ -133,21 +135,18 @@ const Sellers = () => {
     };
 
     // Delete seller
-    const handleDeleteSeller = async (sellerId) => {
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this seller?"
-        );
+    const handleDeleteSeller = async () => {
+        if (!sellerToDelete) return;
 
-        if (!confirmed) return;
-
+        setDeleting(true);
         setError("");
         setSuccess("");
 
         try {
-            await deleteSeller(sellerId);
+            await deleteSeller(sellerToDelete.id);
 
             setSuccess("Seller deleted successfully!");
-
+            setSellerToDelete(null);
             setRefresh((previous) => previous + 1);
 
         } catch (err) {
@@ -157,6 +156,8 @@ const Sellers = () => {
                 err.response?.data?.message ||
                 "Failed to delete seller"
             );
+        } finally {
+            setDeleting(false);
         }
     };
 
@@ -343,7 +344,7 @@ return (
                                             {isAdmin && (
                                                 <button
                                                     className="seller-action-btn seller-delete-btn"
-                                                    onClick={() => handleDeleteSeller(seller.id)}
+                                                    onClick={() => setSellerToDelete(seller)}
                                                 >
                                                     Delete
                                                 </button>
@@ -382,6 +383,39 @@ return (
                     </button>
                 </div>
             </div>
+            {sellerToDelete && (
+            <div className="delete-modal-overlay">
+                <div className="delete-modal">
+                    <div className="delete-modal-icon">!</div>
+
+                    <h2>Delete Seller?</h2>
+
+                    <p>
+                        Are you sure you want to delete
+                        <strong> {sellerToDelete.name}</strong>?
+                        This action cannot be undone.
+                    </p>
+
+                    <div className="delete-modal-actions">
+                        <button
+                            className="delete-cancel-btn"
+                            onClick={() => setSellerToDelete(null)}
+                            disabled={deleting}
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            className="delete-confirm-btn"
+                            onClick={handleDeleteSeller}
+                            disabled={deleting}
+                        >
+                            {deleting ? "Deleting..." : "Delete"}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        )}
         </div>
     );
 

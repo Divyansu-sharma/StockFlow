@@ -1,4 +1,5 @@
 import "./Products.css";
+import { useAuth } from "../context/useAuth";
 import { useEffect, useState } from "react";
 import {
     getAllProducts,
@@ -20,6 +21,10 @@ const initialForm = {
 };
 
 const Products = () => {
+    const { user } = useAuth();
+
+    const isAdmin = user?.role === "ADMIN";
+    const canManage = isAdmin || user?.role === "MANAGER";
     const [products, setProducts] = useState([]);
     const [page, setPage] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
@@ -38,6 +43,8 @@ const Products = () => {
     const [submitting, setSubmitting] = useState(false);
     const [refresh, setRefresh] = useState(0);
     const [editingProductId, setEditingProductId] = useState(null);
+    const [productToDelete, setProductToDelete] = useState(null);
+    const [deleting, setDeleting] = useState(false);
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -95,17 +102,17 @@ const Products = () => {
         setSuccess("");
     };
 
-    const handleDeleteProduct = async (productId) => {
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this product?"
-        );
+    const handleDeleteProduct = async () => {
+        if (!productToDelete) return;
 
-        if (!confirmed) return;
+        setDeleting(true);
+        setError("");
 
         try {
-            await deleteProduct(productId);
+            await deleteProduct(productToDelete.id);
 
             setSuccess("Product deleted successfully!");
+            setProductToDelete(null);
             setRefresh((previous) => previous + 1);
 
         } catch (err) {
@@ -115,6 +122,8 @@ const Products = () => {
                 err.response?.data?.message ||
                 "Failed to delete product"
             );
+        } finally {
+            setDeleting(false);
         }
     };
     const handleCreateProduct = async (e) => {
@@ -351,19 +360,27 @@ const Products = () => {
                                     <td>{product.reorderLevel}</td>
                                     <td>{product.categoryName || "-"}</td>
                                     <td>
-                                        <button
-                                            className="product-action-btn edit-btn"
-                                            onClick={() => handleEditProduct(product)}
-                                        >
-                                            Edit
-                                        </button>
+                                        {canManage && (
+                                            <button
+                                                className="product-action-btn edit-btn"
+                                                onClick={() => handleEditProduct(product)}
+                                            >
+                                                Edit
+                                            </button>
+                                        )}
 
-                                        <button
-                                            className="product-action-btn delete-btn"
-                                            onClick={() => handleDeleteProduct(product.id)}
-                                        >
-                                            Delete
-                                        </button>
+                                        {isAdmin && (
+                                            <button
+                                                className="product-action-btn delete-btn"
+                                                onClick={() => setProductToDelete(product)}
+                                            >
+                                                Delete
+                                            </button>
+                                        )}
+
+                                        {!canManage && !isAdmin && (
+                                            <span>-</span>
+                                        )}
                                     </td>
                                 </tr>
                             ))}
@@ -392,6 +409,39 @@ const Products = () => {
                     </button>
                 </div>
             </div>
+            {productToDelete && (
+            <div className="delete-modal-overlay">
+                <div className="delete-modal">
+                    <div className="delete-modal-icon">!</div>
+
+                    <h2>Delete Product?</h2>
+
+                    <p>
+                        Are you sure you want to delete
+                        <strong> {productToDelete.name}</strong>?
+                        This action cannot be undone.
+                    </p>
+
+                    <div className="delete-modal-actions">
+                        <button
+                            className="delete-cancel-btn"
+                            onClick={() => setProductToDelete(null)}
+                            disabled={deleting}
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            className="delete-confirm-btn"
+                            onClick={handleDeleteProduct}
+                            disabled={deleting}
+                        >
+                            {deleting ? "Deleting..." : "Delete"}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        )}
         </div>
     );
 };

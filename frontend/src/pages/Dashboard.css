@@ -1,8 +1,15 @@
+
+/* Dashboard container */
 .dashboard {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
     padding: 40px 28px 28px;
     color: #1e293b;
+    box-sizing: border-box;
 }
 
+/* Header */
 .dashboard-header {
     display: flex;
     justify-content: center;
@@ -23,6 +30,7 @@
     margin: 0;
 }
 
+/* Statistics cards */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -37,6 +45,7 @@
     padding: 26px;
     box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-width: 0;
 }
 
 .stat-card:hover {
@@ -59,13 +68,17 @@
     overflow-wrap: anywhere;
 }
 
+/* Dashboard sections */
 .dashboard-section {
+    width: 100%;
+    min-width: 0;
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 22px;
     margin-bottom: 24px;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    box-sizing: border-box;
 }
 
 .dashboard-section h2 {
@@ -73,6 +86,41 @@
     margin: 0 0 20px;
 }
 
+/* Charts */
+.chart-container {
+    width: 100%;
+    min-width: 0;
+    height: 350px;
+    margin: 20px auto 0;
+}
+
+/* Movement summary */
+.movement-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.movement-summary > div {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.movement-summary p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.movement-summary h3 {
+    margin: 0;
+    font-size: 23px;
+}
+
+/* Tables */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -102,6 +150,7 @@
     background: #f8fafc;
 }
 
+/* Transaction labels */
 .transaction-type {
     display: inline-block;
     padding: 5px 10px;
@@ -128,15 +177,27 @@
     font-size: 13px;
 }
 
+/* Tablet */
 @media (max-width: 900px) {
     .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Mobile */
 @media (max-width: 550px) {
     .dashboard {
+        width: 100%;
+        max-width: 100%;
         padding: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 34px;
+    }
+
+    .dashboard-header p {
+        font-size: 14px;
     }
 
     .stats-grid {
@@ -147,40 +208,15 @@
         font-size: 23px;
     }
 
+    .dashboard-section {
+        padding: 16px;
+    }
+
     .chart-container {
-        width: 100%;
-        height: 350px;
-        margin-top: 20px;
+        height: 300px;
     }
 
     .movement-summary {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-bottom: 20px;
+        grid-template-columns: 1fr;
     }
-
-    .movement-summary > div {
-        background: #f8fafc;
-        padding: 16px;
-        border-radius: 8px;
-    }
-
-    .movement-summary p {
-        color: #64748b;
-        font-size: 14px;
-        margin: 0 0 8px;
-    }
-
-    .movement-summary h3 {
-        margin: 0;
-        font-size: 23px;
-    }
-
-    @media (max-width: 550px) {
-        .movement-summary {
-            grid-template-columns: 1fr;
-        }
-    }
-
 }
