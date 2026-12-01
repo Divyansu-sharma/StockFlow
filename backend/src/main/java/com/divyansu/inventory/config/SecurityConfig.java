@@ -59,6 +59,9 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http)
         .authorizeHttpRequests(auth -> auth
             .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
             .requestMatchers(
+                "/swagger-ui/**",
+                "/swagger-ui.html",
+                "/v3/api-docs/**",
                 "/api/health",
                 "/api/auth/register",
                 "/api/auth/login"
