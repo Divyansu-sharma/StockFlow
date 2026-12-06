@@ -28,9 +28,13 @@ const Dashboard = () => {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [refresh, setRefresh] = useState(0);
 
     useEffect(() => {
         const fetchDashboard = async () => {
+            setLoading(true);
+            setError("");
+
             try {
                 const [
                     statsResponse,
@@ -61,7 +65,7 @@ const Dashboard = () => {
         };
 
         fetchDashboard();
-    }, []);
+    }, [refresh]);
 
     const formatCurrency = (value) =>
         new Intl.NumberFormat("en-IN", {
@@ -70,8 +74,54 @@ const Dashboard = () => {
             maximumFractionDigits: 2
         }).format(value || 0);
 
-    if (loading) return <p>Loading dashboard...</p>;
-    if (error) return <p>{error}</p>;
+    
+    if (loading && !dashboard) {
+        return (
+            <div className="dashboard">
+                <div className="dashboard-loading">
+                    <div className="dashboard-spinner"></div>
+                    <p>Loading dashboard...</p>
+                </div>
+            </div>
+        );
+    }
+
+    
+    if (error && !dashboard) {
+        return (
+            <div className="dashboard">
+                <div className="dashboard-error-container">
+                    <p>{error}</p>
+
+                    <button
+                        className="dashboard-retry-btn"
+                        onClick={() => setRefresh(previous => previous + 1)}
+                    >
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
+    {loading && (
+        <p className="dashboard-refreshing">
+            Refreshing dashboard...
+        </p>
+    )}
+
+    {error && dashboard && (
+        <div className="dashboard-inline-error">
+            <p>{error}</p>
+
+            <button
+                className="dashboard-retry-btn"
+                onClick={() => setRefresh(previous => previous + 1)}
+            >
+                Try Again
+            </button>
+        </div>
+    )}
 
     const statistics = [
         { title: "Total Products", value: dashboard?.totalProducts ?? 0 },

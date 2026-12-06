@@ -169,7 +169,8 @@
 }
 
 .product-form-group input,
-.product-form-group textarea {
+.product-form-group textarea,
+ .product-form-group select{
     width: 100%;
     box-sizing: border-box;
     padding: 11px 12px;
@@ -227,6 +228,52 @@
 .products-success {
     color: #15803d;
     margin-bottom: 15px;
+}
+.products-loading {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+.products-spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #3b82f6;
+    border-radius: 50%;
+    animation: products-spin 0.8s linear infinite;
+}
+
+.products-error-container {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    color: #dc2626;
+}
+.products-inline-loading {
+    color: #3b82f6;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.products-error-container p {
+    font-size: 16px;
+}
+
+@keyframes products-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @media (max-width: 650px) {

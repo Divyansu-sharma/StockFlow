@@ -1,13 +1,14 @@
 import "./Products.css";
 import { useAuth } from "../context/useAuth";
 import { useEffect, useState } from "react";
+import { getAllCategories } from "../api/categoryApi";
 import {
     getAllProducts,
     searchProducts,
     getLowStockProducts,
     createProduct,
     updateProduct,
-    deleteProduct
+    deleteProduct,
 } from "../api/productApi";
 
 const initialForm = {
@@ -26,6 +27,8 @@ const Products = () => {
     const isAdmin = user?.role === "ADMIN";
     const canManage = isAdmin || user?.role === "MANAGER";
     const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
+    const [categoryError, setCategoryError] = useState("");
     const [page, setPage] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
 
@@ -45,7 +48,31 @@ const Products = () => {
     const [editingProductId, setEditingProductId] = useState(null);
     const [productToDelete, setProductToDelete] = useState(null);
     const [deleting, setDeleting] = useState(false);
+    
 
+   // Fetch categories
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const response = await getAllCategories();
+
+                const categoryData = Array.isArray(response.data)
+                    ? response.data
+                    : response.data.content || [];
+
+                setCategories(categoryData);
+                setCategoryError("");
+            } catch (err) {
+                console.error("Categories API error:", err);
+                setCategoryError("Failed to load categories");
+            }
+        };
+
+        fetchCategories();
+    }, []);
+
+
+    // Fetch products
     useEffect(() => {
         const fetchProducts = async () => {
             setLoading(true);
@@ -74,6 +101,7 @@ const Products = () => {
 
         fetchProducts();
     }, [page, keyword, searchMode, lowStockMode, refresh]);
+
 
     const handleFormChange = (e) => {
         const { name, value } = e.target;
@@ -178,11 +206,31 @@ const Products = () => {
     };
 
     if (loading && products.length === 0) {
-        return <p>Loading products...</p>;
+    return (
+        <div className="products-page">
+            <div className="products-loading">
+                <div className="products-spinner"></div>
+                <p>Loading products...</p>
+            </div>
+        </div>
+        );
     }
 
     if (error && products.length === 0) {
-        return <p>{error}</p>;
+        return (
+            <div className="products-page">
+                <div className="products-error-container">
+                    <p>{error}</p>
+
+                    <button
+                        className="products-primary-btn"
+                        onClick={() => setRefresh((previous) => previous + 1)}
+                    >
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        );
     }
 
     return (
@@ -254,7 +302,24 @@ const Products = () => {
 
                         <div className="product-form-group">
                             <label>Category ID (Optional)</label>
-                            <input type="number" name="categoryId" value={form.categoryId} onChange={handleFormChange} min="1" />
+                            <select
+                                    name="categoryId"
+                                    value={form.categoryId}
+                                    onChange={handleFormChange}>
+                                    <option value="">Select Category</option>
+
+                                    {categories.map((category) => (
+                                        <option key={category.id} value={category.id}>
+                                            {category.name}
+                                        </option>
+                                    ))}
+                                </select>
+
+                                {categoryError && (
+                                    <small className="products-error">
+                                        {categoryError}
+                                    </small>
+                                )}
                         </div>
 
                         <div className="product-form-actions">

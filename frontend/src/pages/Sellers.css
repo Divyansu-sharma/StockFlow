@@ -2,6 +2,8 @@
 .sellers-page {
     padding: 40px 28px 28px;
     color: #1e293b;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .sellers-header {
@@ -42,6 +44,7 @@
     padding: 22px;
     margin-bottom: 24px;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    min-width: 0;
 }
 
 .sellers-card h2 {
@@ -59,6 +62,7 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
+    min-width: 0;
 }
 
 .sellers-form-group label {
@@ -86,6 +90,7 @@
     grid-column: 1 / -1;
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .sellers-form-actions button {
@@ -108,6 +113,7 @@
 }
 
 .sellers-table-wrapper {
+    width: 100%;
     overflow-x: auto;
 }
 
@@ -160,6 +166,7 @@
     align-items: center;
     gap: 18px;
     margin-top: 24px;
+    flex-wrap: wrap;
 }
 
 .sellers-pagination button {
@@ -186,6 +193,181 @@
     margin-bottom: 15px;
 }
 
+/* Loading screen */
+
+.sellers-loading {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+.sellers-spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #2563eb;
+    border-radius: 50%;
+    animation: sellers-spin 0.8s linear infinite;
+}
+
+@keyframes sellers-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error screen */
+
+.sellers-error-container {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    color: #dc2626;
+}
+
+.sellers-error-container p {
+    font-size: 16px;
+    margin: 0;
+}
+
+.sellers-inline-error {
+    min-height: auto;
+    margin-bottom: 20px;
+}
+
+.sellers-inline-loading {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+/* Delete confirmation modal */
+
+.delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    animation: modalAppear 0.2s ease-out;
+    box-sizing: border-box;
+}
+
+.delete-modal-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 30px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-modal h2 {
+    margin: 0 0 12px;
+    color: #1e293b;
+    font-size: 23px;
+}
+
+.delete-modal p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.delete-modal p strong {
+    color: #1e293b;
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.delete-cancel-btn,
+.delete-confirm-btn {
+    flex: 1;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.delete-confirm-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.delete-cancel-btn:hover {
+    background: #cbd5e1;
+}
+
+.delete-confirm-btn:hover {
+    background: #b91c1c;
+}
+
+.delete-cancel-btn:disabled,
+.delete-confirm-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .sellers-page {
+        padding: 30px 20px;
+    }
+}
+
 @media (max-width: 650px) {
     .sellers-page {
         padding: 24px 15px;
@@ -200,122 +382,22 @@
     .sellers-form {
         grid-template-columns: 1fr;
     }
-    /* Delete confirmation modal */
-
-    .delete-modal-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.6);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        z-index: 1000;
-    }
 
     .delete-modal {
-        width: 100%;
-        max-width: 420px;
-        background: #ffffff;
-        border-radius: 16px;
-        padding: 32px;
-        text-align: center;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-        animation: modalAppear 0.2s ease-out;
-        box-sizing: border-box;
-    }
-
-    .delete-modal-icon {
-        width: 52px;
-        height: 52px;
-        margin: 0 auto 18px;
-        border-radius: 50%;
-        background: #fee2e2;
-        color: #dc2626;
-        font-size: 30px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .delete-modal h2 {
-        margin: 0 0 12px;
-        color: #1e293b;
-        font-size: 23px;
-    }
-
-    .delete-modal p {
-        color: #64748b;
-        font-size: 15px;
-        line-height: 1.6;
-        margin-bottom: 25px;
-    }
-
-    .delete-modal p strong {
-        color: #1e293b;
+        padding: 24px 20px;
     }
 
     .delete-modal-actions {
-        display: flex;
-        justify-content: center;
-        gap: 12px;
+        flex-direction: column-reverse;
+    }
+}
+
+@media (max-width: 400px) {
+    .sellers-header h1 {
+        font-size: 29px;
     }
 
-    .delete-cancel-btn,
-    .delete-confirm-btn {
-        flex: 1;
-        padding: 12px 18px;
-        border: none;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    .delete-cancel-btn {
-        background: #e2e8f0;
-        color: #334155;
-    }
-
-    .delete-confirm-btn {
-        background: #dc2626;
-        color: white;
-    }
-
-    .delete-cancel-btn:hover {
-        background: #cbd5e1;
-    }
-
-    .delete-confirm-btn:hover {
-        background: #b91c1c;
-    }
-
-    .delete-cancel-btn:disabled,
-    .delete-confirm-btn:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-    }
-
-    @keyframes modalAppear {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @media (max-width: 550px) {
-        .delete-modal {
-            padding: 24px 20px;
-        }
-
-        .delete-modal-actions {
-            flex-direction: column-reverse;
-        }
+    .sellers-card {
+        padding: 16px;
     }
 }

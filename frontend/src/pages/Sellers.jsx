@@ -170,11 +170,31 @@ const Sellers = () => {
     };
 
     if (loading && sellers.length === 0) {
-        return <p>Loading sellers...</p>;
+        return (
+            <div className="sellers-page">
+                <div className="sellers-loading">
+                    <div className="sellers-spinner"></div>
+                    <p>Loading sellers...</p>
+                </div>
+            </div>
+        );
     }
 
     if (error && sellers.length === 0) {
-        return <p>{error}</p>;
+        return (
+            <div className="sellers-page">
+                <div className="sellers-error-container">
+                    <p>{error}</p>
+
+                    <button
+                        className="sellers-primary-btn"
+                        onClick={() => setRefresh((previous) => previous + 1)}
+                    >
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        );
     }
 
     
@@ -210,8 +230,17 @@ return (
                 <p className="sellers-success">{success}</p>
             )}
 
-            {error && (
-                <p className="sellers-error">{error}</p>
+            {error && sellers.length > 0 && (
+                <div className="sellers-error-container sellers-inline-error">
+                    <p>{error}</p>
+
+                    <button
+                        className="sellers-primary-btn"
+                        onClick={() => setRefresh((previous) => previous + 1)}
+                    >
+                        Reload Sellers
+                    </button>
+                </div>
             )}
 
             {showForm && canManage && (
@@ -297,7 +326,11 @@ return (
 
             <div className="sellers-card">
                 <h2>Seller List</h2>
-
+                {loading && (
+                    <p className="sellers-inline-loading">
+                        Loading sellers...
+                    </p>
+                )}
                 <p className="sellers-count">
                     Total sellers on this page: {sellers.length}
                 </p>
@@ -367,7 +400,7 @@ return (
 
                 <div className="sellers-pagination">
                     <button
-                        disabled={page === 0}
+                        disabled={page === 0 || loading}
                         onClick={() => setPage(page - 1)}
                     >
                         Previous
@@ -376,7 +409,7 @@ return (
                     <span>Page {page + 1} of {totalPages}</span>
 
                     <button
-                        disabled={page + 1 >= totalPages}
+                        disabled={page + 1 >= totalPages || loading}
                         onClick={() => setPage(page + 1)}
                     >
                         Next

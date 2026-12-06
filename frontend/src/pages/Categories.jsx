@@ -124,8 +124,34 @@ const Categories = () => {
         }
     };
 
-    if (loading) return <p>Loading categories...</p>;
-    if (error) return <p>{error}</p>;
+        if (loading && categories.length === 0) {
+            return (
+                <div className="categories-page">
+                    <div className="categories-loading">
+                        <div className="categories-spinner"></div>
+                        <p>Loading categories...</p>
+                    </div>
+                </div>
+            );
+        }
+
+    
+        if (error && categories.length === 0) {
+            return (
+                <div className="categories-page">
+                    <div className="categories-error-container">
+                        <p>{error}</p>
+
+                        <button
+                            className="categories-primary-btn"
+                            onClick={() => setRefresh((previous) => previous + 1)}
+                        >
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            );
+        }
 
     
 return (
@@ -164,7 +190,18 @@ return (
             {success && (
                 <p className="categories-success">{success}</p>
             )}
+            {error && categories.length > 0 && (
+            <div className="categories-error-container">
+                <p>{error}</p>
 
+                <button
+                    className="categories-primary-btn"
+                    onClick={() => setRefresh((previous) => previous + 1)}
+                >
+                    Try Again
+                </button>
+            </div>
+        )}
             {showForm && canManage &&(
                 <div className="categories-card">
                     <h2>
@@ -231,7 +268,11 @@ return (
 
             <div className="categories-card">
                 <h2>Category List</h2>
-
+                {loading && (
+                    <p className="categories-inline-loading">
+                        Loading categories...
+                    </p>
+                )}
                 <p className="categories-count">
                     Total categories: {categories.length}
                 </p>
